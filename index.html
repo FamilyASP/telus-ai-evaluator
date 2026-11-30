@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TELUS AI Response Evaluator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>AI Response & Prompt Evaluator</h1>
+      <p>Rate AI outputs for accuracy, instruction following, and helpfulness.</p>
+    </header>
+
+    <main>
+      <section class="input-group">
+        <label for="prompt">User Prompt</label>
+        <textarea id="prompt" rows="3" placeholder="Paste the user's prompt here..."></textarea>
+      </section>
+
+      <section class="input-group">
+        <label for="response">AI Response</label>
+        <textarea id="response" rows="5" placeholder="Paste the AI's response here..."></textarea>
+      </section>
+
+      <section class="ratings">
+        <div class="rating-item">
+          <label for="accuracy">Accuracy (1–5)</label>
+          <input type="number" id="accuracy" min="1" max="5" value="3">
+        </div>
+        <div class="rating-item">
+          <label for="instructions">Instruction Following (1–5)</label>
+          <input type="number" id="instructions" min="1" max="5" value="3">
+        </div>
+        <div class="rating-item">
+          <label for="helpfulness">Helpfulness (1–5)</label>
+          <input type="number" id="helpfulness" min="1" max="5" value="3">
+        </div>
+      </section>
+
+      <section class="input-group">
+        <label for="notes">Rater Notes / Hallucination Flags</label>
+        <textarea id="notes" rows="2" placeholder="Any factual errors, tone issues, or missing details..."></textarea>
+      </section>
+
+      <button id="evaluateBtn">Generate Evaluation Summary</button>
+
+      <section id="output" class="output-box" hidden>
+        <h2>Evaluation Summary</h2>
+        <pre id="summaryText"></pre>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
