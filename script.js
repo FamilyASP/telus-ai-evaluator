@@ -1,6 +1,7 @@
 const evaluateBtn = document.getElementById("evaluateBtn");
 const outputSection = document.getElementById("output");
 const summaryText = document.getElementById("summaryText");
+const copyBtn = document.getElementById("copyBtn");
 
 function clampRating(value) {
   const num = Number(value);
@@ -61,4 +62,15 @@ evaluateBtn.addEventListener("click", () => {
 
   summaryText.textContent = report;
   outputSection.hidden = false;
+});
+
+copyBtn.addEventListener("click", async () => {
+  const reportText = summaryText.textContent;
+  if (!reportText) return;
+
+  await navigator.clipboard.writeText(reportText);
+  copyBtn.textContent = "Copied!";
+  setTimeout(() => {
+    copyBtn.textContent = "Copy Report";
+  }, 1500);
 });

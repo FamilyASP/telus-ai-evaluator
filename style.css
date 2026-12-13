@@ -111,6 +111,17 @@ button:active {
   transform: translateY(1px);
 }
 
+.secondary-btn {
+  margin-top: 12px;
+  background-color: #ffffff;
+  color: #18181b;
+  border: 1px solid #18181b;
+}
+
+.secondary-btn:hover {
+  background-color: #efefec;
+}
+
 .output-box {
   margin-top: 24px;
   padding: 16px;
