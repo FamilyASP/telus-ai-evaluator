@@ -2,6 +2,10 @@ const evaluateBtn = document.getElementById("evaluateBtn");
 const outputSection = document.getElementById("output");
 const summaryText = document.getElementById("summaryText");
 const copyBtn = document.getElementById("copyBtn");
+const historyList = document.getElementById("historyList");
+const clearHistoryBtn = document.getElementById("clearHistoryBtn");
+
+const STORAGE_KEY = "telus_ai_evaluator_history";
 
 function clampRating(value) {
   const num = Number(value);
@@ -21,6 +25,35 @@ function getVerdict(average, accuracy) {
     return "ACCEPTABLE — Minor Improvements Needed";
   }
   return "FAIL — Below Quality Threshold";
+}
+
+function loadHistory() {
+  const saved = localStorage.getItem(STORAGE_KEY);
+  return saved ? JSON.parse(saved) : [];
+}
+
+function saveHistory(items) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+}
+
+function renderHistory() {
+  const items = loadHistory();
+  historyList.innerHTML = "";
+
+  if (items.length === 0) {
+    historyList.innerHTML = `<li class="history-item">No saved evaluations yet.</li>`;
+    return;
+  }
+
+  items.forEach((entry) => {
+    const li = document.createElement("li");
+    li.className = "history-item";
+    li.innerHTML = `
+      <div class="history-meta">${entry.timestamp} — ${entry.average}/5.00</div>
+      <pre class="history-preview">${entry.report}</pre>
+    `;
+    historyList.appendChild(li);
+  });
 }
 
 evaluateBtn.addEventListener("click", () => {
@@ -62,6 +95,14 @@ evaluateBtn.addEventListener("click", () => {
 
   summaryText.textContent = report;
   outputSection.hidden = false;
+
+  const updatedHistory = [
+    { timestamp, average, report },
+    ...loadHistory()
+  ].slice(0, 10);
+
+  saveHistory(updatedHistory);
+  renderHistory();
 });
 
 copyBtn.addEventListener("click", async () => {
@@ -74,3 +115,10 @@ copyBtn.addEventListener("click", async () => {
     copyBtn.textContent = "Copy Report";
   }, 1500);
 });
+
+clearHistoryBtn.addEventListener("click", () => {
+  localStorage.removeItem(STORAGE_KEY);
+  renderHistory();
+});
+
+renderHistory();
